@@ -27,6 +27,7 @@ from .const import (
     OIDC_TOKEN_URL,
     TOKEN_MAX_AGE_SECONDS,
     TOKEN_REFRESH_MARGIN_SECONDS,
+    USER_AGENT,
 )
 
 _LOGGER = logging.getLogger(__name__)
@@ -134,7 +135,9 @@ class SporetAuth:
         }
 
         try:
-            async with self._session.post(OIDC_TOKEN_URL, data=payload) as response:
+            async with self._session.post(
+                OIDC_TOKEN_URL, data=payload, headers={"User-Agent": USER_AGENT}
+            ) as response:
                 body = await response.json()
                 if response.status != 200:
                     raise SporetAuthError(

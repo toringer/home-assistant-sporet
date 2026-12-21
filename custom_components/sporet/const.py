@@ -6,6 +6,9 @@ DOMAIN = "sporet"
 API_BASE_URL = "https://api.sporet.no/loypeapi/public/skiroutes"
 API_SEGMENT_URL = "https://api.sporet.no/loypeapi/public/skisegments"
 UPDATE_INTERVAL_SECONDS = 900  # 15 minutes
+# api.sporet.no answers 403 to any User-Agent containing "Python/", which
+# Home Assistant's default one does, so name the integration instead.
+USER_AGENT = "home-assistant-sporet (+https://github.com/toringer/home-assistant-sporet)"
 
 # OpenID Connect - the same public client the sporet.no web app uses, taken
 # from its own window.mapConfig. A public client, so no secret is involved.

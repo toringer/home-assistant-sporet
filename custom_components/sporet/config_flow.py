@@ -27,6 +27,7 @@ from .const import (
     CONF_REFRESH_TOKEN,
     CONF_SLOPE_ID,
     DOMAIN,
+    USER_AGENT,
 )
 
 _LOGGER = logging.getLogger(__name__)
@@ -97,6 +98,7 @@ async def validate_input(hass: HomeAssistant, bearer_token: str, slope_id: str) 
     headers = {
         "Authorization": f"Bearer {bearer_token}",
         "Content-Type": "application/json",
+        "User-Agent": USER_AGENT,
     }
 
     is_segment = False

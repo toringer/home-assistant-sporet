@@ -6,7 +6,7 @@ from typing import Any
 import aiohttp
 
 from .auth import SporetAuth, SporetAuthError
-from .const import API_BASE_URL, API_SEGMENT_URL
+from .const import API_BASE_URL, API_SEGMENT_URL, USER_AGENT
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -71,6 +71,7 @@ class SporetAPI:
         headers = {
             "Authorization": f"Bearer {token}",
             "Content-Type": "application/json",
+            "User-Agent": USER_AGENT,
         }
         async with self._session.get(url, headers=headers) as response:
             if response.status == 401:
