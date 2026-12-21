@@ -17,6 +17,14 @@
           "paste_token": "Paste a token from the browser"
         }
       },
+      "reconfigure": {
+        "title": "Sign in to Sporet again",
+        "description": "Choose how to sign in. Your slopes and segments are kept.",
+        "menu_options": {
+          "sms_login": "Sign in with a code by SMS",
+          "paste_token": "Paste a token from the browser"
+        }
+      },
       "sms_login": {
         "title": "Sign in to Sporet",
         "description": "Enter the mobile number or e-mail address of your sporet.no account. Sporet sends you a one-time code.",
@@ -51,7 +59,8 @@
     },
     "abort": {
       "already_configured": "Sporet.no is already configured.",
-      "reauth_successful": "Sporet is signed in again."
+      "reauth_successful": "Sporet is signed in again.",
+      "reconfigure_successful": "Sporet is signed in again."
     }
   },
   "config_subentries": {
@@ -77,22 +86,6 @@
       "abort": {
         "already_configured": "This slope is already configured."
       }
-    }
-  },
-  "options": {
-    "step": {
-      "init": {
-        "title": "Update Sporet Bearer Token",
-        "description": "Update your bearer token for the Sporet API. The slope ID cannot be changed.",
-        "data": {
-          "bearer_token": "Bearer Token"
-        }
-      }
-    },
-    "error": {
-      "cannot_connect": "Failed to connect to the Sporet API. Please check your internet connection and try again.",
-      "invalid_auth": "Invalid bearer token. Please check your token and try again.",
-      "unknown": "Unexpected error occurred. Please check the logs for more details."
     }
   },
   "entity": {

@@ -200,12 +200,19 @@ Add it in HACS via **Frontend > Custom repositories** with the category
 
 ## Signing in again
 
-If the saved login stops working, Home Assistant asks you to sign in to Sporet
-again under **Settings** → **Devices & Services**. It offers the same two ways
-to sign in as the setup, and keeps your slopes and segments.
+Home Assistant keeps its login fresh on its own, so this is rarely needed. If
+the saved login stops working, Home Assistant asks you to sign in to Sporet
+again under **Settings** → **Devices & Services**.
 
-You can also replace the token yourself: find the "Sporet" integration, click
-**Configure** and paste a new token.
+You can also sign in again at any time, e.g. to switch to another account:
+
+1. Go to **Settings** → **Devices & Services**
+2. Open the "Sporet" integration
+3. Click the **⋮** menu next to the entry and choose **Reconfigure**
+4. Choose **Sign in with a code by SMS**, enter your mobile number or e-mail
+   address, then the code Sporet sends you
+
+Your slopes and segments are kept.
 
 ## Example Automation
 
@@ -262,9 +269,14 @@ The integration uses the Sporet public API:
 
 ### Invalid Auth Error
 
-- Verify your bearer token is correct
-- Check if the token has expired
-- Regenerate a new token from sporet.no
+- Sign in again, see [Signing in again](#signing-in-again)
+- If you pasted a token, make sure you copied all of it
+
+### The sporet.no login page has changed
+
+Signing in with a code depends on how the sporet.no login page looks. If it
+changes, choose **Paste a token from the browser** instead until the
+integration is updated.
 
 ### Route Not Found Error
 

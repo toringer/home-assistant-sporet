@@ -17,6 +17,14 @@
                     "paste_token": "Lim inn en token fra nettleseren"
                 }
             },
+            "reconfigure": {
+                "title": "Logg inn på Sporet på nytt",
+                "description": "Velg hvordan du vil logge inn. Løypene og segmentene dine beholdes.",
+                "menu_options": {
+                    "sms_login": "Logg inn med kode på SMS",
+                    "paste_token": "Lim inn en token fra nettleseren"
+                }
+            },
             "sms_login": {
                 "title": "Logg inn på Sporet",
                 "description": "Skriv mobilnummeret eller e-postadressen til sporet.no-kontoen din. Sporet sender deg en engangskode.",
@@ -51,7 +59,8 @@
         },
         "abort": {
             "already_configured": "Sporet.no er allerede konfigurert.",
-            "reauth_successful": "Sporet er logget inn igjen."
+            "reauth_successful": "Sporet er logget inn igjen.",
+            "reconfigure_successful": "Sporet er logget inn igjen."
         }
     },
     "config_subentries": {
@@ -77,22 +86,6 @@
             "abort": {
                 "already_configured": "Denne ruten er allerede konfigurert."
             }
-        }
-    },
-    "options": {
-        "step": {
-            "init": {
-                "title": "Oppdater Sporet Bearer Token",
-                "description": "Oppdater din bearer token for Sporet API. Løype-ID kan ikke endres.",
-                "data": {
-                    "bearer_token": "Bearer Token"
-                }
-            }
-        },
-        "error": {
-            "cannot_connect": "Kunne ikke koble til Sporet API. Vennligst sjekk internettforbindelsen din og prøv igjen.",
-            "invalid_auth": "Ugyldig bearer token. Vennligst sjekk token og prøv igjen.",
-            "unknown": "Uventet feil oppstod. Vennligst sjekk loggene for mer informasjon."
         }
     },
     "entity": {

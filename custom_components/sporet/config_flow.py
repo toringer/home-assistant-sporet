@@ -189,6 +189,12 @@ class SporetConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         """Let the user choose how to sign in again."""
         return self.async_show_menu(step_id="reauth_confirm", menu_options=LOGIN_MENU)
 
+    async def async_step_reconfigure(
+        self, user_input: dict[str, Any] | None = None
+    ) -> FlowResult:
+        """Let the user sign in again without waiting for the login to fail."""
+        return self.async_show_menu(step_id="reconfigure", menu_options=LOGIN_MENU)
+
     async def async_step_sms_login(
         self, user_input: dict[str, Any] | None = None
     ) -> FlowResult:
@@ -216,7 +222,7 @@ class SporetConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 return await self.async_step_sms_code()
 
         fields: dict[Any, Any] = {}
-        if self.source != config_entries.SOURCE_REAUTH:
+        if not self._updates_existing_entry():
             fields[vol.Required(CONF_NAME, default=self._name)] = str
         fields[vol.Required(CONF_IDENTIFIER)] = str
 
@@ -297,7 +303,7 @@ class SporetConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 return await self._async_finish(credentials)
 
         fields: dict[Any, Any] = {}
-        if self.source != config_entries.SOURCE_REAUTH:
+        if not self._updates_existing_entry():
             fields[vol.Required(CONF_NAME, default=self._name)] = str
         fields[vol.Required(CONF_BEARER_TOKEN)] = TOKEN_SELECTOR
 
@@ -308,14 +314,26 @@ class SporetConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             errors=errors,
         )
 
+    def _updates_existing_entry(self) -> bool:
+        """Whether this flow signs an existing entry in again rather than adding one."""
+        return self.source in (
+            config_entries.SOURCE_REAUTH,
+            config_entries.SOURCE_RECONFIGURE,
+        )
+
     async def _async_finish(self, credentials: dict[str, str | None]) -> FlowResult:
-        """Store the tokens: in the entry being repaired, or in a new one."""
+        """Store the tokens: in the entry being signed in again, or in a new one."""
+        # Replace both tokens: a refresh token stored alongside a rejected
+        # access token is spent too, and keeping it would only fail again on
+        # the next refresh.
         if self.source == config_entries.SOURCE_REAUTH:
-            # Replace both tokens: a refresh token stored alongside a
-            # rejected access token is spent too, and keeping it would
-            # only fail again on the next refresh.
             return self.async_update_reload_and_abort(
                 self._get_reauth_entry(),
+                data_updates=credentials,
+            )
+        if self.source == config_entries.SOURCE_RECONFIGURE:
+            return self.async_update_reload_and_abort(
+                self._get_reconfigure_entry(),
                 data_updates=credentials,
             )
 
@@ -326,15 +344,6 @@ class SporetConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             data={CONF_NAME: self._name, **credentials},
         )
 
-    @staticmethod
-    @callback
-    def async_get_options_flow(
-        config_entry: config_entries.ConfigEntry,
-    ) -> config_entries.OptionsFlow:
-        """Get the options flow for this handler."""
-        return SporetOptionsFlowHandler()
-
-
     @classmethod
     @callback
     def async_get_supported_subentry_types(
@@ -342,57 +351,6 @@ class SporetConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     ) -> dict[str, type[config_entries.ConfigSubentryFlow]]:
         """Return subentries supported by this integration."""
         return {"slope": SporetSubentryFlowHandler}
-
-
-class SporetOptionsFlowHandler(config_entries.OptionsFlow):
-    """Handle Sporet options."""
-
-    async def async_step_init(
-        self, user_input: dict[str, Any] | None = None
-    ) -> FlowResult:
-        """Manage the options."""
-        errors: dict[str, str] = {}
-
-        if user_input is not None:
-            # Validate the new bearer token
-            user_input.update(parse_credentials(user_input[CONF_BEARER_TOKEN]))
-
-            try:
-                # Test with a "dummy" slope ID
-                await validate_input(self.hass, bearer_token=user_input[CONF_BEARER_TOKEN], slope_id=10000)
-            except CannotConnect:
-                errors["base"] = "cannot_connect"
-            except InvalidAuth:
-                errors["base"] = "invalid_auth"
-            except Exception:  # pylint: disable=broad-except
-                _LOGGER.exception("Unexpected exception")
-                errors["base"] = "unknown"
-            else:
-                # Update the config entry with the new bearer token
-                self.hass.config_entries.async_update_entry(
-                    self.config_entry,
-                    data={
-                        **self.config_entry.data,
-                        CONF_BEARER_TOKEN: user_input[CONF_BEARER_TOKEN],
-                        CONF_REFRESH_TOKEN: user_input[CONF_REFRESH_TOKEN],
-                    },
-                )
-                return self.async_create_entry(title="", data={})
-
-        data_schema = vol.Schema(
-            {
-                vol.Required(
-                    CONF_BEARER_TOKEN,
-                    default=self.config_entry.data.get(CONF_BEARER_TOKEN, ""),
-                ): TOKEN_SELECTOR,
-            }
-        )
-
-        return self.async_show_form(
-            step_id="init",
-            data_schema=data_schema,
-            errors=errors,
-        )
 
 
 class SporetSubentryFlowHandler(config_entries.ConfigSubentryFlow):
