@@ -12,7 +12,10 @@ from homeassistant import config_entries
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.const import CONF_NAME
 from homeassistant.data_entry_flow import FlowResult
-from homeassistant.helpers.aiohttp_client import async_get_clientsession
+from homeassistant.helpers.aiohttp_client import (
+    async_create_clientsession,
+    async_get_clientsession,
+)
 from homeassistant.helpers.selector import (
     TextSelector,
     TextSelectorConfig,
@@ -29,6 +32,7 @@ from .const import (
     DOMAIN,
     USER_AGENT,
 )
+from .login import LoginError, LoginPageChanged, LoginRejected, SporetLogin
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -38,6 +42,11 @@ _LOGGER = logging.getLogger(__name__)
 # to be awkward to select, so the forms point at the Local Storage view and the
 # README keeps the console one-liner.
 STORAGE_KEY = "oidc.user:"
+
+DEFAULT_NAME = "Sporet.no"
+CONF_IDENTIFIER = "identifier"
+CONF_CODE = "code"
+LOGIN_MENU = ["sms_login", "paste_token"]
 
 # The whole localStorage value is a few kilobytes of JSON, which a single-line
 # input will not take a paste of - so give it a text area.
@@ -157,48 +166,16 @@ class SporetConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
     VERSION = 1
 
+    def __init__(self) -> None:
+        """Start without a login in progress."""
+        self._login: SporetLogin | None = None
+        self._name: str = DEFAULT_NAME
+
     async def async_step_user(
         self, user_input: dict[str, Any] | None = None
     ) -> FlowResult:
-        """Handle the initial step."""
-        errors: dict[str, str] = {}
-
-        if user_input is not None:
-            user_input.update(parse_credentials(user_input[CONF_BEARER_TOKEN]))
-
-            try:
-                # Test with a "dummy" slope ID
-                info = await validate_input(self.hass, bearer_token=user_input[CONF_BEARER_TOKEN], slope_id=10000)
-            except CannotConnect:
-                errors["base"] = "cannot_connect"
-            except InvalidAuth:
-                errors["base"] = "invalid_auth"
-            except Exception:  # pylint: disable=broad-except
-                _LOGGER.exception("Unexpected exception")
-                errors["base"] = "unknown"
-            else:
-                # Set unique ID based on slope_id
-                await self.async_set_unique_id(user_input[CONF_NAME])
-                self._abort_if_unique_id_configured()
-                return self.async_create_entry(
-                    title=user_input[CONF_NAME],
-                    data=user_input,
-                )
-
-        data_schema = vol.Schema(
-            {
-                vol.Required(CONF_NAME, default="Sporet.no"): str,
-                # vol.Required(CONF_SLOPE_ID): str,
-                vol.Required(CONF_BEARER_TOKEN): TOKEN_SELECTOR,
-            }
-        )
-
-        return self.async_show_form(
-            step_id="user",
-            data_schema=data_schema,
-            description_placeholders={"storage_key": STORAGE_KEY},
-            errors=errors,
-        )
+        """Let the user choose how to sign in."""
+        return self.async_show_menu(step_id="user", menu_options=LOGIN_MENU)
 
     async def async_step_reauth(
         self, entry_data: Mapping[str, Any]
@@ -209,10 +186,97 @@ class SporetConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     async def async_step_reauth_confirm(
         self, user_input: dict[str, Any] | None = None
     ) -> FlowResult:
-        """Ask for a new token and put the entry back to work."""
+        """Let the user choose how to sign in again."""
+        return self.async_show_menu(step_id="reauth_confirm", menu_options=LOGIN_MENU)
+
+    async def async_step_sms_login(
+        self, user_input: dict[str, Any] | None = None
+    ) -> FlowResult:
+        """Ask for the mobile number or e-mail and have Sporet send a code."""
         errors: dict[str, str] = {}
 
         if user_input is not None:
+            self._name = user_input.get(CONF_NAME, self._name)
+            self._login = SporetLogin(async_create_clientsession(self.hass))
+            try:
+                await self._login.async_request_code(user_input[CONF_IDENTIFIER])
+            except LoginRejected as err:
+                _LOGGER.debug("Sporet rejected the identifier: %s", err)
+                errors["base"] = "unknown_identifier"
+            except LoginPageChanged:
+                _LOGGER.exception("The Sporet login page has changed")
+                errors["base"] = "login_page_changed"
+            except aiohttp.ClientError as err:
+                _LOGGER.error("Error connecting to login.sporet.no: %s", err)
+                errors["base"] = "cannot_connect"
+            except Exception:  # pylint: disable=broad-except
+                _LOGGER.exception("Unexpected exception")
+                errors["base"] = "unknown"
+            else:
+                return await self.async_step_sms_code()
+
+        fields: dict[Any, Any] = {}
+        if self.source != config_entries.SOURCE_REAUTH:
+            fields[vol.Required(CONF_NAME, default=self._name)] = str
+        fields[vol.Required(CONF_IDENTIFIER)] = str
+
+        return self.async_show_form(
+            step_id="sms_login",
+            data_schema=vol.Schema(fields),
+            errors=errors,
+        )
+
+    async def async_step_sms_code(
+        self, user_input: dict[str, Any] | None = None
+    ) -> FlowResult:
+        """Ask for the one-time code and exchange it for tokens."""
+        errors: dict[str, str] = {}
+
+        if user_input is not None:
+            try:
+                tokens = await self._login.async_submit_code(user_input[CONF_CODE])
+                await validate_input(
+                    self.hass, bearer_token=tokens["access_token"], slope_id=10000
+                )
+            except LoginRejected as err:
+                _LOGGER.debug("Sporet rejected the code: %s", err)
+                errors["base"] = "invalid_code"
+            except LoginPageChanged:
+                _LOGGER.exception("The Sporet login page has changed")
+                errors["base"] = "login_page_changed"
+            except LoginError as err:
+                _LOGGER.error("Could not sign in to Sporet: %s", err)
+                errors["base"] = "invalid_auth"
+            except (aiohttp.ClientError, CannotConnect) as err:
+                _LOGGER.error("Error connecting to Sporet: %s", err)
+                errors["base"] = "cannot_connect"
+            except InvalidAuth:
+                errors["base"] = "invalid_auth"
+            except Exception:  # pylint: disable=broad-except
+                _LOGGER.exception("Unexpected exception")
+                errors["base"] = "unknown"
+            else:
+                return await self._async_finish(
+                    {
+                        CONF_BEARER_TOKEN: tokens["access_token"],
+                        CONF_REFRESH_TOKEN: tokens.get("refresh_token"),
+                    }
+                )
+
+        return self.async_show_form(
+            step_id="sms_code",
+            data_schema=vol.Schema({vol.Required(CONF_CODE): str}),
+            errors=errors,
+        )
+
+    async def async_step_paste_token(
+        self, user_input: dict[str, Any] | None = None
+    ) -> FlowResult:
+        """Sign in with a token copied from the browser."""
+        errors: dict[str, str] = {}
+
+        if user_input is not None:
+            self._name = user_input.get(CONF_NAME, self._name)
             credentials = parse_credentials(user_input[CONF_BEARER_TOKEN])
 
             try:
@@ -230,19 +294,36 @@ class SporetConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 _LOGGER.exception("Unexpected exception")
                 errors["base"] = "unknown"
             else:
-                # Replace both tokens: a refresh token stored alongside a
-                # rejected access token is spent too, and keeping it would
-                # only fail again on the next refresh.
-                return self.async_update_reload_and_abort(
-                    self._get_reauth_entry(),
-                    data_updates=credentials,
-                )
+                return await self._async_finish(credentials)
+
+        fields: dict[Any, Any] = {}
+        if self.source != config_entries.SOURCE_REAUTH:
+            fields[vol.Required(CONF_NAME, default=self._name)] = str
+        fields[vol.Required(CONF_BEARER_TOKEN)] = TOKEN_SELECTOR
 
         return self.async_show_form(
-            step_id="reauth_confirm",
-            data_schema=vol.Schema({vol.Required(CONF_BEARER_TOKEN): TOKEN_SELECTOR}),
+            step_id="paste_token",
+            data_schema=vol.Schema(fields),
             description_placeholders={"storage_key": STORAGE_KEY},
             errors=errors,
+        )
+
+    async def _async_finish(self, credentials: dict[str, str | None]) -> FlowResult:
+        """Store the tokens: in the entry being repaired, or in a new one."""
+        if self.source == config_entries.SOURCE_REAUTH:
+            # Replace both tokens: a refresh token stored alongside a
+            # rejected access token is spent too, and keeping it would
+            # only fail again on the next refresh.
+            return self.async_update_reload_and_abort(
+                self._get_reauth_entry(),
+                data_updates=credentials,
+            )
+
+        await self.async_set_unique_id(self._name)
+        self._abort_if_unique_id_configured()
+        return self.async_create_entry(
+            title=self._name,
+            data={CONF_NAME: self._name, **credentials},
         )
 
     @staticmethod

@@ -3,15 +3,40 @@
         "step": {
             "user": {
                 "title": "Sett opp Sporet",
-                "description": "Åpne sporet.no i nettleseren og logg inn. Åpne utviklerverktøyet (F12), gå til Application > Local Storage > sporet.no, klikk raden som starter med {storage_key}, og kopier verdien. Lim den inn under - den inneholder en refresh-token, så dette trenger du bare gjøre én gang.",
-                "data": {
-                    "bearer_token": "Bearer Token"
+                "description": "Velg hvordan du vil logge inn på sporet.no.",
+                "menu_options": {
+                    "sms_login": "Logg inn med kode på SMS",
+                    "paste_token": "Lim inn en token fra nettleseren"
                 }
             },
             "reauth_confirm": {
                 "title": "Logg inn på Sporet igjen",
-                "description": "Den lagrede innloggingen er ikke gyldig lenger. Åpne sporet.no i nettleseren og logg inn. Åpne utviklerverktøyet (F12), gå til Application > Local Storage > sporet.no, klikk raden som starter med {storage_key}, og kopier verdien. Lim den inn under - den inneholder en refresh-token, så dette trenger du bare gjøre én gang.",
+                "description": "Den lagrede innloggingen er ikke gyldig lenger. Velg hvordan du vil logge inn igjen.",
+                "menu_options": {
+                    "sms_login": "Logg inn med kode på SMS",
+                    "paste_token": "Lim inn en token fra nettleseren"
+                }
+            },
+            "sms_login": {
+                "title": "Logg inn på Sporet",
+                "description": "Skriv mobilnummeret eller e-postadressen til sporet.no-kontoen din. Sporet sender deg en engangskode.",
                 "data": {
+                    "name": "Navn",
+                    "identifier": "Mobilnummer eller e-post"
+                }
+            },
+            "sms_code": {
+                "title": "Skriv inn koden",
+                "description": "Skriv inn koden Sporet nettopp sendte deg.",
+                "data": {
+                    "code": "Kode"
+                }
+            },
+            "paste_token": {
+                "title": "Lim inn en token",
+                "description": "Åpne sporet.no i nettleseren og logg inn. Åpne utviklerverktøyet (F12), gå til Application > Local Storage > sporet.no, klikk raden som starter med {storage_key}, og kopier verdien. Lim den inn under - den inneholder en refresh-token, så dette trenger du bare gjøre én gang.",
+                "data": {
+                    "name": "Navn",
                     "bearer_token": "Bearer Token"
                 }
             }
@@ -19,6 +44,9 @@
         "error": {
             "cannot_connect": "Kunne ikke koble til Sporet API. Vennligst sjekk internettforbindelsen din og prøv igjen.",
             "invalid_auth": "Ugyldig bearer token. Vennligst sjekk token og prøv igjen.",
+            "unknown_identifier": "Sporet kjenner ikke igjen det mobilnummeret eller den e-postadressen.",
+            "invalid_code": "Koden ble ikke godtatt. Sjekk den og prøv igjen.",
+            "login_page_changed": "Innloggingssiden på sporet.no er endret, og integrasjonen kan ikke bruke den. Lim inn en token fra nettleseren i stedet.",
             "unknown": "Uventet feil oppstod. Vennligst sjekk loggene for mer informasjon."
         },
         "abort": {

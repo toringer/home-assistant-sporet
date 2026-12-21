@@ -3,15 +3,40 @@
     "step": {
       "user": {
         "title": "Set up Sporet",
-        "description": "Open sporet.no in a browser and sign in. Open the developer tools (F12), go to Application > Local Storage > sporet.no, click the row whose name starts with {storage_key}, and copy its value. Paste it below - it contains a refresh token, so this only has to be done once.",
-        "data": {
-          "bearer_token": "Bearer Token"
+        "description": "Choose how to sign in to sporet.no.",
+        "menu_options": {
+          "sms_login": "Sign in with a code by SMS",
+          "paste_token": "Paste a token from the browser"
         }
       },
       "reauth_confirm": {
         "title": "Sign in to Sporet again",
-        "description": "The saved login is no longer valid. Open sporet.no in a browser and sign in. Open the developer tools (F12), go to Application > Local Storage > sporet.no, click the row whose name starts with {storage_key}, and copy its value. Paste it below - it contains a refresh token, so this only has to be done once.",
+        "description": "The saved login is no longer valid. Choose how to sign in again.",
+        "menu_options": {
+          "sms_login": "Sign in with a code by SMS",
+          "paste_token": "Paste a token from the browser"
+        }
+      },
+      "sms_login": {
+        "title": "Sign in to Sporet",
+        "description": "Enter the mobile number or e-mail address of your sporet.no account. Sporet sends you a one-time code.",
         "data": {
+          "name": "Name",
+          "identifier": "Mobile number or e-mail"
+        }
+      },
+      "sms_code": {
+        "title": "Enter the code",
+        "description": "Enter the code Sporet just sent you.",
+        "data": {
+          "code": "Code"
+        }
+      },
+      "paste_token": {
+        "title": "Paste a token",
+        "description": "Open sporet.no in a browser and sign in. Open the developer tools (F12), go to Application > Local Storage > sporet.no, click the row whose name starts with {storage_key}, and copy its value. Paste it below - it contains a refresh token, so this only has to be done once.",
+        "data": {
+          "name": "Name",
           "bearer_token": "Bearer Token"
         }
       }
@@ -19,6 +44,9 @@
     "error": {
       "cannot_connect": "Failed to connect to the Sporet API. Please check your internet connection and try again.",
       "invalid_auth": "Invalid bearer token. Please check your token and try again.",
+      "unknown_identifier": "Sporet does not recognise that mobile number or e-mail address.",
+      "invalid_code": "The code was not accepted. Check it and try again.",
+      "login_page_changed": "The sporet.no login page has changed and this integration cannot use it. Paste a token from the browser instead.",
       "unknown": "Unexpected error occurred. Please check the logs for more details."
     },
     "abort": {
