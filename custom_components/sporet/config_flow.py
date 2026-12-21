@@ -365,7 +365,9 @@ class SporetSubentryFlowHandler(config_entries.ConfigSubentryFlow):
             user_input[CONF_SLOPE_ID] = sanitize_slope_id(user_input[CONF_SLOPE_ID])
 
             # Set unique ID based on slope_id
-            unique_id = f"{self._get_entry().data[CONF_NAME]}_{user_input[CONF_SLOPE_ID]}"
+            # The entry's unique_id is the name it was set up with; some older
+            # entries have no CONF_NAME left in their data.
+            unique_id = f"{self._get_entry().unique_id}_{user_input[CONF_SLOPE_ID]}"
 
             for existing_subentry in self._get_entry().subentries.values():
                 if existing_subentry.unique_id == unique_id:
