@@ -56,43 +56,49 @@ Before setting up the integration, you need:
    - Extract the slope id from the copied URL
 
 
-2. **Token**:
-
-   Log in to sporet.no, then copy the value your browser stored under the key
-   `oidc.user:https://login.sporet.no:geodata-public`. Either way below gives the
-   same thing - use whichever you find easier.
-
-   **From the Local Storage view** (no typing):
-
-   - Open the developer tools (F12) and go to **Application** (Chrome/Edge) or
-     **Storage** (Firefox)
-   - Open **Local Storage** > **https://sporet.no**
-   - Click the row whose name starts with `oidc.user:`
-   - Right-click the value and choose **Copy value** - or click into the value
-     pane and select all of it
-
-   **From the console** (one line):
-
-   - Open the developer tools (F12) and go to **Console**
-   - Run:
-
-     ```js
-     copy(localStorage['oidc.user:https://login.sporet.no:geodata-public'])
-     ```
-
-   - The value is now on your clipboard; the console prints `undefined`, which is
-     expected - `copy()` returns nothing
-
-   Paste the result into the **Token** field. It is a few kilobytes of JSON, which
-   is normal.
-
-   That single value holds both the access token **and a refresh token**, and the
-   integration keeps the access token alive on its own - so this only has to be
-   done once. Signing out of sporet.no in your browser does not disconnect Home
-   Assistant; it keeps its own token from then on.
+2. **A sporet.no account.** Home Assistant signs in with the one-time code
+   Sporet sends you, the same way the web site does; no browser needed.
 
 <details>
-<summary>Copying the bearer token by hand instead</summary>
+<summary>Signing in with a token from the browser instead</summary>
+
+If signing in with a code does not work - for instance because sporet.no has
+changed its login page - choose **Paste a token from the browser** instead.
+
+Log in to sporet.no, then copy the value your browser stored under the key
+`oidc.user:https://login.sporet.no:geodata-public`. Either way below gives the
+same thing - use whichever you find easier.
+
+**From the Local Storage view** (no typing):
+
+- Open the developer tools (F12) and go to **Application** (Chrome/Edge) or
+  **Storage** (Firefox)
+- Open **Local Storage** > **https://sporet.no**
+- Click the row whose name starts with `oidc.user:`
+- Right-click the value and choose **Copy value** - or click into the value
+  pane and select all of it
+
+**From the console** (one line):
+
+- Open the developer tools (F12) and go to **Console**
+- Run:
+
+  ```js
+  copy(localStorage['oidc.user:https://login.sporet.no:geodata-public'])
+  ```
+
+- The value is now on your clipboard; the console prints `undefined`, which is
+  expected - `copy()` returns nothing
+
+Paste the result into the **Token** field. It is a few kilobytes of JSON, which
+is normal.
+
+That single value holds both the access token **and a refresh token**, and the
+integration keeps the access token alive on its own - so this only has to be
+done once. Signing out of sporet.no in your browser does not disconnect Home
+Assistant; it keeps its own token from then on.
+
+#### Copying the bearer token by hand
 
 You can still paste a plain bearer token, taken from the `authorization` header of
 any request to `https://api.sporet.no` in the network tab. It works, but it expires
@@ -117,11 +123,12 @@ paste it into the Token field below.
 1. In Home Assistant, go to **Settings** → **Devices & Services**
 2. Click **+ Add Integration**
 3. Search for "Sporet"
-4. Enter your configuration:
-   - **Token**: The value you copied above
-5. Click **Submit**
+4. Choose **Sign in with a code by SMS**
+5. Enter your mobile number or e-mail address. Sporet sends you a one-time code.
+6. Enter the code
 
-The integration will validate your credentials.
+Home Assistant exchanges the code for its own tokens and keeps them fresh, so
+this only has to be done once.
 
 After the main entry is created, you can add slopes and segments.
 
@@ -191,17 +198,21 @@ it is, and what it is groomed for - classic, skating, floodlit or snowmobile.
 Add it in HACS via **Frontend > Custom repositories** with the category
 **Dashboard**, then pick a trail in the card editor.
 
-## Updating Bearer Token
+## Signing in again
 
-If your bearer token expires or needs to be updated:
+Home Assistant keeps its login fresh on its own, so this is rarely needed. If
+the saved login stops working, Home Assistant asks you to sign in to Sporet
+again under **Settings** → **Devices & Services**.
+
+You can also sign in again at any time, e.g. to switch to another account:
 
 1. Go to **Settings** → **Devices & Services**
-2. Find the "Sporet" integration
-3. Click **Configure**
-4. Enter your new bearer token
-5. Click **Submit**
+2. Open the "Sporet" integration
+3. Click the **⋮** menu next to the entry and choose **Reconfigure**
+4. Choose **Sign in with a code by SMS**, enter your mobile number or e-mail
+   address, then the code Sporet sends you
 
-The integration will reload with the new token without losing your configuration.
+Your slopes and segments are kept.
 
 ## Example Automation
 
@@ -258,9 +269,14 @@ The integration uses the Sporet public API:
 
 ### Invalid Auth Error
 
-- Verify your bearer token is correct
-- Check if the token has expired
-- Regenerate a new token from sporet.no
+- Sign in again, see [Signing in again](#signing-in-again)
+- If you pasted a token, make sure you copied all of it
+
+### The sporet.no login page has changed
+
+Signing in with a code depends on how the sporet.no login page looks. If it
+changes, choose **Paste a token from the browser** instead until the
+integration is updated.
 
 ### Route Not Found Error
 

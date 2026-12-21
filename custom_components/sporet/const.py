@@ -12,8 +12,13 @@ USER_AGENT = "home-assistant-sporet (+https://github.com/toringer/home-assistant
 
 # OpenID Connect - the same public client the sporet.no web app uses, taken
 # from its own window.mapConfig. A public client, so no secret is involved.
+OIDC_AUTHORIZE_URL = "https://login.sporet.no/connect/authorize"
 OIDC_TOKEN_URL = "https://login.sporet.no/connect/token"
 OIDC_CLIENT_ID = "geodata-public"
+# sporet.no's own callback, which the client accepts. The login never
+# follows it, it only reads the authorization code from it.
+OIDC_REDIRECT_URI = "https://www.sporet.no/callback"
+OIDC_SCOPE = "openid profile offline_access"
 # Refresh this long before the access token actually expires
 TOKEN_REFRESH_MARGIN_SECONDS = 3600
 # ...and refresh at least this often regardless. The access token lasts 30

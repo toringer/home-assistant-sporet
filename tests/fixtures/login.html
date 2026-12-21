@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Innlogging - Skiforeningen</title>
+    <link rel="stylesheet" href="/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/css/site.css?v=M2qfa9cff37iyrdMQzwPeq8Zo5u1nihzzOEVNWuULh8" />
+    <link rel="stylesheet" href="/css/panel.css?v=1ErurQ9EbiTPAtSzqjXu0HDPAO_CNOFILZGbBxvruVY" />
+    <link rel="stylesheet" href="/SkyDynOIDC.Idp.styles.css?v=2wLg5pgHtkyFCDitAhfK49g5r6Svq1qHnfJBaqRwIVM" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    
+    <link rel="stylesheet" href="/css/login.css?v=YHaoJ-OtcVhmeiiPJ_UZjGj3OatexTe3Q3fOdtIniLU" />
+
+
+<script type="text/javascript">!function(T,l,y){var S=T.location,k="script",D="instrumentationKey",C="ingestionendpoint",I="disableExceptionTracking",E="ai.device.",b="toLowerCase",w="crossOrigin",N="POST",e="appInsightsSDK",t=y.name||"appInsights";(y.name||T[e])&&(T[e]=t);var n=T[t]||function(d){var g=!1,f=!1,m={initialize:!0,queue:[],sv:"5",version:2,config:d};function v(e,t){var n={},a="Browser";return n[E+"id"]=a[b](),n[E+"type"]=a,n["ai.operation.name"]=S&&S.pathname||"_unknown_",n["ai.internal.sdkVersion"]="javascript:snippet_"+(m.sv||m.version),{time:function(){var e=new Date;function t(e){var t=""+e;return 1===t.length&&(t="0"+t),t}return e.getUTCFullYear()+"-"+t(1+e.getUTCMonth())+"-"+t(e.getUTCDate())+"T"+t(e.getUTCHours())+":"+t(e.getUTCMinutes())+":"+t(e.getUTCSeconds())+"."+((e.getUTCMilliseconds()/1e3).toFixed(3)+"").slice(2,5)+"Z"}(),iKey:e,name:"Microsoft.ApplicationInsights."+e.replace(/-/g,"")+"."+t,sampleRate:100,tags:n,data:{baseData:{ver:2}}}}var h=d.url||y.src;if(h){function a(e){var t,n,a,i,r,o,s,c,u,p,l;g=!0,m.queue=[],f||(f=!0,t=h,s=function(){var e={},t=d.connectionString;if(t)for(var n=t.split(";"),a=0;a<n.length;a++){var i=n[a].split("=");2===i.length&&(e[i[0][b]()]=i[1])}if(!e[C]){var r=e.endpointsuffix,o=r?e.location:null;e[C]="https://"+(o?o+".":"")+"dc."+(r||"services.visualstudio.com")}return e}(),c=s[D]||d[D]||"",u=s[C],p=u?u+"/v2/track":d.endpointUrl,(l=[]).push((n="SDK LOAD Failure: Failed to load Application Insights SDK script (See stack for details)",a=t,i=p,(o=(r=v(c,"Exception")).data).baseType="ExceptionData",o.baseData.exceptions=[{typeName:"SDKLoadFailed",message:n.replace(/\./g,"-"),hasFullStack:!1,stack:n+"\nSnippet failed to load ["+a+"] -- Telemetry is disabled\nHelp Link: https://go.microsoft.com/fwlink/?linkid=2128109\nHost: "+(S&&S.pathname||"_unknown_")+"\nEndpoint: "+i,parsedStack:[]}],r)),l.push(function(e,t,n,a){var i=v(c,"Message"),r=i.data;r.baseType="MessageData";var o=r.baseData;return o.message='AI (Internal): 99 message:"'+("SDK LOAD Failure: Failed to load Application Insights SDK script (See stack for details) ("+n+")").replace(/\"/g,"")+'"',o.properties={endpoint:a},i}(0,0,t,p)),function(e,t){if(JSON){var n=T.fetch;if(n&&!y.useXhr)n(t,{method:N,body:JSON.stringify(e),mode:"cors"});else if(XMLHttpRequest){var a=new XMLHttpRequest;a.open(N,t),a.setRequestHeader("Content-type","application/json"),a.send(JSON.stringify(e))}}}(l,p))}function i(e,t){f||setTimeout(function(){!t&&m.core||a()},500)}var e=function(){var n=l.createElement(k);n.src=h;var e=y[w];return!e&&""!==e||"undefined"==n[w]||(n[w]=e),n.onload=i,n.onerror=a,n.onreadystatechange=function(e,t){"loaded"!==n.readyState&&"complete"!==n.readyState||i(0,t)},n}();y.ld<0?l.getElementsByTagName("head")[0].appendChild(e):setTimeout(function(){l.getElementsByTagName(k)[0].parentNode.appendChild(e)},y.ld||0)}try{m.cookie=l.cookie}catch(p){}function t(e){for(;e.length;)!function(t){m[t]=function(){var e=arguments;g||m.queue.push(function(){m[t].apply(m,e)})}}(e.pop())}var n="track",r="TrackPage",o="TrackEvent";t([n+"Event",n+"PageView",n+"Exception",n+"Trace",n+"DependencyData",n+"Metric",n+"PageViewPerformance","start"+r,"stop"+r,"start"+o,"stop"+o,"addTelemetryInitializer","setAuthenticatedUserContext","clearAuthenticatedUserContext","flush"]),m.SeverityLevel={Verbose:0,Information:1,Warning:2,Error:3,Critical:4};var s=(d.extensionConfig||{}).ApplicationInsightsAnalytics||{};if(!0!==d[I]&&!0!==s[I]){var c="onerror";t(["_"+c]);var u=T[c];T[c]=function(e,t,n,a,i){var r=u&&u(e,t,n,a,i);return!0!==r&&m["_"+c]({message:e,url:t,lineNumber:n,columnNumber:a,error:i}),r},d.autoExceptionInstrumented=!0}return m}(y.cfg);function a(){y.onInit&&y.onInit(n)}(T[t]=n).queue&&0===n.queue.length?(n.queue.push(a),n.trackPageView({})):a()}(window,document,{
+src: "https://js.monitor.azure.com/scripts/b/ai.2.min.js", // The SDK URL Source
+crossOrigin: "anonymous", 
+cfg: { // Application Insights Configuration
+    connectionString: 'InstrumentationKey=b9db3cc8-4513-45b2-8d3a-a502618264dd;IngestionEndpoint=https://norwayeast-0.in.applicationinsights.azure.com/;LiveEndpoint=https://norwayeast.livediagnostics.monitor.azure.com/;ApplicationId=9508ed50-b168-4b4f-86a8-5b5433691abd'
+}});</script></head>
+<body>
+        <header b-q59v8mzqm2>
+            <a b-q59v8mzqm2 class="header-logo-link" href="https://www.skiforeningen.no" aria-label="Link til Skiforeningen.no">
+                <div b-q59v8mzqm2 class="header-logo-wrapper">
+                    <img b-q59v8mzqm2 src="/images/Logo.svg" alt="Skiforeningen logo">
+                    <div b-q59v8mzqm2 class="header-logo-text-wrapper">
+                            <span b-q59v8mzqm2 class="header-logo-title">SKIFORENINGEN</span>
+                        <span b-q59v8mzqm2 class="header-logo-slogan">Kjærlighet til Marka siden 1883</span>
+                    </div>
+                </div>
+            </a>
+        </header>
+    <div b-q59v8mzqm2 class="container">
+        <main b-q59v8mzqm2 role="main" class="pb-3">
+            
+
+<div class="auth-page">
+    <div class="auth-card ski-panel">
+            <h1>Logg inn eller registrer deg</h1>
+            <p class="auth-lead">
+                Bruk Vipps, eller f&#xE5; en engangskode p&#xE5; e-post eller SMS.
+            </p>
+                <form id="vipps-login" method="post" action="/Identity/Account/Login?returnUrl=%2Fconnect%2Fauthorize%3Fclient_id%3Dgeodata-public%26redirect_uri%3Dhttps%253A%252F%252Fwww.sporet.no%252Fcallback%26response_type%3Dcode%26scope%3Dopenid%2520profile%2520offline_access%26code_challenge%3DCHALLENGE%26code_challenge_method%3DS256%26state%3Dx%26prompt%3D&amp;handler=Vipps">
+                    <button type="submit" class="vipps" aria-busy="false">
+                        <span>Logg inn med</span>
+                        <svg aria-label="Vipps" class="vipps-logo" role="img" width="64" height="18" viewBox="0 0 64 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M64 5.38c-.72-2.75-2.47-3.84-4.86-3.84-1.93 0-4.36 1.1-4.36 3.72 0 1.7 1.18 3.03 3.09 3.37l1.81.32c1.23.23 1.58.7 1.58 1.32 0 .7-.76 1.1-1.89 1.1-1.48 0-2.4-.52-2.55-2l-2.61.41c.4 2.85 2.96 4.02 5.26 4.02 2.18 0 4.5-1.25 4.5-3.78 0-1.71-1.04-2.96-3-3.33l-1.99-.36c-1.11-.2-1.48-.75-1.48-1.27 0-.67.72-1.1 1.7-1.1 1.26 0 2.15.43 2.19 1.82l2.61-.4ZM5.92 9.7l2.72-7.86h3.19L7.1 13.5H4.73L0 1.84h3.19L5.92 9.7Zm16.69-4.52c0 .93-.74 1.57-1.6 1.57-.87 0-1.61-.64-1.61-1.57S20.14 3.6 21 3.6c.87 0 1.6.65 1.6 1.58Zm.5 4.12c-1.08 1.37-2.2 2.32-4.2 2.32-2.04 0-3.63-1.21-4.86-2.99-.5-.73-1.25-.89-1.81-.5-.51.36-.64 1.13-.16 1.8 1.7 2.56 4.07 4.05 6.83 4.05 2.53 0 4.5-1.2 6.04-3.23.58-.75.56-1.51 0-1.94-.51-.4-1.27-.26-1.85.49Zm7.09-1.66c0 2.38 1.4 3.64 2.96 3.64 1.48 0 3-1.17 3-3.64 0-2.42-1.52-3.6-2.98-3.6-1.58 0-2.98 1.12-2.98 3.6Zm0-4.18v-1.6h-2.9v15.68h2.9v-5.58a4.33 4.33 0 0 0 3.64 1.84c2.65 0 5.25-2.06 5.25-6.3 0-4.06-2.7-5.96-5-5.96-1.83 0-3.09.83-3.89 1.92Zm13.93 4.18c0 2.38 1.4 3.64 2.96 3.64 1.48 0 3-1.17 3-3.64 0-2.42-1.52-3.6-2.98-3.6-1.58 0-2.98 1.12-2.98 3.6Zm0-4.18v-1.6h-2.9v15.68h2.9v-5.58a4.33 4.33 0 0 0 3.64 1.84c2.65 0 5.24-2.06 5.24-6.3 0-4.06-2.7-5.96-5-5.96-1.83 0-3.08.83-3.88 1.92Z" fill="currentColor"></path>
+</svg>
+
+                    </button>
+                <input name="__RequestVerificationToken" type="hidden" value="ANTIFORGERY-TOKEN" /></form>
+                <div class="auth-divider">eller</div>
+            <form id="account" class="ski-form" method="post">
+                
+                <div class="form-floating mb-3">
+                    <input class="form-control input-field" autocomplete="username" aria-required="true" placeholder="" type="text" data-val="true" data-val-required="The Identifier field is required." id="Input_Identifier" name="Input.Identifier" value="" />
+                    <label class="form-label" for="Input_Identifier">E-post eller mobilnummer</label>
+                    <span class="text-danger field-validation-valid" data-valmsg-for="Input.Identifier" data-valmsg-replace="true"></span>
+                </div>
+
+
+                <input type="hidden" name="ReturnUrl" value="/connect/authorize?client_id=geodata-public&amp;redirect_uri=https%3A%2F%2Fwww.sporet.no%2Fcallback&amp;response_type=code&amp;scope=openid%20profile%20offline_access&amp;code_challenge=CHALLENGE&amp;code_challenge_method=S256&amp;state=x&amp;prompt=" />
+
+                <button id="login-submit" type="submit" class="btn-auth btn-auth-primary">Neste</button>
+                <a href="javascript:window.history.back();" class="btn-auth btn-auth-secondary">Avbryt</a>
+
+                <div class="auth-info">
+                    <p>
+                        Alle med aktivt medlemskap i Skiforeningen eller abonnement på Sporet kan logge inn med mobilnummeret eller e-postadressen som er registrert på medlemskapet / abonnementet.
+                    </p>
+                    <p>
+                        Hvis du ikke er medlem, kan du opprette en digital bruker og abonnement på Sporet for å få tilgang til våre digitale tjenester. Takk for at du bidrar.
+                    </p>
+                </div>
+                <div class="member-banner">
+                    <div class="banner-content">
+                        <p>
+                            Jeg vil bli medlem og få tilgang til alle tjenestene i appen!
+                        </p>
+                        <div class="banner-buttons">
+                            <a class="btn btn-action" href="/registrer/?ReturnUrl=%2Fconnect%2Fauthorize%3Fclient_id%3Dgeodata-public%26redirect_uri%3Dhttps%253A%252F%252Fwww.sporet.no%252Fcallback%26response_type%3Dcode%26scope%3Dopenid%2520profile%2520offline_access%26code_challenge%3DCHALLENGE%26code_challenge_method%3DS256%26state%3Dx%26prompt%3D">Bli medlem</a>
+                        </div>
+                    </div>
+                </div>
+            <input name="__RequestVerificationToken" type="hidden" value="ANTIFORGERY-TOKEN" /></form>
+    </div>
+</div>
+
+
+        </main>
+    </div>
+        <footer b-q59v8mzqm2>
+            <div b-q59v8mzqm2 class="link-area">
+                <a b-q59v8mzqm2 href="https://www.skiforeningen.no/medlemsskap/ditt-medlemskap/kjopsvilkar/" target="_blank">Vilkår for kjøp</a>
+                <a b-q59v8mzqm2 href="https://www.skiforeningen.no/om-skiforeningen/personvern-og-informasjonskapsler/" target="_blank">Les Skiforeningens personvernerklæring</a>
+            </div>
+        </footer>
+    <script src="/lib/jquery/dist/jquery.min.js"></script>
+    <script src="/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/site.js?v=hRQyftXiu1lLX2P9Ly9xa4gHJgLeR1uGN5qegUobtGo"></script>
+    
+    <script>
+        // A form is only sent once: a double click (or Enter and a click) would otherwise make two
+        // one-time codes, and the first one stops working. Reset when the page is shown again (Back).
+        (function () {
+            var forms = document.querySelectorAll('#account, #vipps-login');
+            forms.forEach(function (form) {
+                form.addEventListener('submit', function (e) {
+                    if (form.dataset.sent) { e.preventDefault(); return; }
+                    form.dataset.sent = '1';
+                    form.querySelectorAll('button[type=submit]').forEach(function (b) { b.setAttribute('aria-busy', 'true'); });
+                });
+            });
+            window.addEventListener('pageshow', function () {
+                forms.forEach(function (form) { delete form.dataset.sent; });
+            });
+        })();
+    </script>
+
+    
+</body>
+</html>
